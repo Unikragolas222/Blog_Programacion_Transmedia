@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+    color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 20px rgba(192, 166, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #c0a6ff 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #c0a6ff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    position: relative;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #c0a6ff, #8b5cf6);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::before,
+nav a.active::before {
+    width: 80%;
+}
+
+nav a:hover {
+    color: #fff;
+    background: rgba(192, 166, 255, 0.1);
+}
+
+nav a.active {
+    color: #fff;
+    background: rgba(192, 166, 255, 0.15);
+}
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.hero {
+    text-align: center;
+}
+
+.hero-content {
+    animation: fadeIn 0.8s ease;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, #c0a6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: slideDown 0.8s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #b8b8b8;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: slideUp 0.8s ease;
+}
+
+.content-page {
+    animation: fadeIn 0.8s ease;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h2 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #fff 0%, #c0a6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.content-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.album-accordion {
+  margin-top: 20px;
+}
+
+.accordion-item {
+  background: #111;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 15px 20px;
+  background: #1a1a1a;
+  color: #c0a6ff;
+  font-size: 18px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.accordion-header:hover {
+  background: #2a2a2a;
+}
+
+.accordion-item.active .accordion-header {
+  background: #3a3a3a;
+}
+
+.accordion-content {
+  display: none;
+  padding: 15px 25px;
+  background: #181818;
+  border-top: 1px solid #333;
+}
+
+.accordion-item.active .accordion-content {
+  display: block;
+}
+
+.tracklist {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.tracklist li {
+  padding: 5px 0;
+  border-bottom: 1px solid #222;
+}
+
+.album-title {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.year {
+  opacity: 0.7;
+}
+
+.arrow {
+  font-size: 14px;
+  transition: transform 0.3s;
+}
+
+.accordion-item.active .arrow {
+  transform: rotate(180deg);
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
